@@ -10,4 +10,4 @@
 request if ${url} ~= /^https:\/\/touguapi\.zx093\.com/i then script("https://raw.githubusercontent.com/ajune0527/proxy-script/main/js/yueniu.js") with tag="获取约牛Token", debug=true
 
 [Mitm]
-hostname = touguapi.zx093.com
+hostname = %APPEND% touguapi.zx093.com
