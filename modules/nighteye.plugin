@@ -11,4 +11,4 @@
 http-response ^https?:\/\/billing\.nighteye\.app\/exc\/InstanceController script-path=https://raw.githubusercontent.com/ajune0527/proxy-script/main/js/nighteye.js, requires-body=true, timeout=20, tag=NightEye-Pro解锁
 
 [mitm]
-hostname = billing.nighteye.app
+hostname = %APPEND% billing.nighteye.app
