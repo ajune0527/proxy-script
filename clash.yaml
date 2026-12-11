@@ -1,0 +1,166 @@
+# 由 Loon 配置 loon.lcf 转换
+# 适配 Clash Verge Rev / mihomo (Clash.Meta) 内核，参考 https://clash.md/
+#
+# 转换说明：
+# 1. Loon 的插件(Plugin)/脚本(Script)/MitM(HTTPS 解密改包) Clash 不支持，
+#    致富、同花顺、kelee 去广告脚本等基于 MitM 的功能无法迁移，已舍弃。
+# 2. 原 URL-REGEX 规则按域名近似为 DOMAIN,REJECT（Clash 内核无 URL 正则规则）。
+# 3. Loon Remote Filter 正则含前瞻断言，Go RE2 不支持，节点筛选正则已简化为正向匹配。
+# 4. kelee 的 LAN_SPLITTER / REGION_SPLITTER(.lsr 加密格式) 用内置 LAN 规则与 GEOSITE/GEOIP,CN 等价替代。
+# 5. 原 [Remote Proxy] 三条订阅（几鸡/22/一元）在 Loon 中均为 enabled=false，
+#    已连同引用它们的地区策略组一并删除，现仅保留两个自建节点。
+
+mixed-port: 7890
+allow-lan: false
+mode: rule
+log-level: info
+ipv6: true
+unified-delay: true
+tcp-concurrent: true
+
+profile:
+  store-selected: true
+
+dns:
+  enable: true
+  ipv6: false
+  enhanced-mode: fake-ip
+  fake-ip-range: 198.18.0.1/16
+  fake-ip-filter:
+    - "*.lan"
+    - "*.local"
+  # 对应 dns-server = system,223.5.5.5,119.29.29.29
+  default-nameserver:
+    - 223.5.5.5
+    - 119.29.29.29
+  nameserver:
+    - system
+    - 223.5.5.5
+    - 119.29.29.29
+
+proxies:
+
+proxy-groups:
+  # 原 [Proxy Group]，节点筛选正则由 Loon Remote Filter 简化而来
+  - name: AI
+    type: select
+    proxies:
+
+  - name: 兜底后备策略
+    type: url-test
+    proxies:
+      - DIRECT
+    url: http://www.gstatic.com/generate_204
+    interval: 600
+
+rule-providers:
+  # 原 [Remote Rule] 中 enabled=true 的 yfamilys 规则列表（无策略字段，纯列表格式）
+  Reddit:
+    type: http
+    behavior: classical
+    format: text
+    url: https://yfamilys.com/rule/Reddit.list
+    path: ./rules/reddit.list
+    interval: 86400
+  AntiAD:
+    type: http
+    behavior: classical
+    format: text
+    url: https://yfamilys.com/rule/AntiAD.list
+    path: ./rules/antiad.list
+    interval: 86400
+  Google:
+    type: http
+    behavior: classical
+    format: text
+    url: https://yfamilys.com/rule/Google.list
+    path: ./rules/google.list
+    interval: 86400
+  Telegram:
+    type: http
+    behavior: classical
+    format: text
+    url: https://yfamilys.com/rule/Telegram.list
+    path: ./rules/telegram.list
+    interval: 86400
+  TikTok:
+    type: http
+    behavior: classical
+    format: text
+    url: https://yfamilys.com/rule/TikTok.list
+    path: ./rules/tiktok.list
+    interval: 86400
+  Twitter:
+    type: http
+    behavior: classical
+    format: text
+    url: https://yfamilys.com/rule/Twitter.list
+    path: ./rules/twitter.list
+    interval: 86400
+  YouTube:
+    type: http
+    behavior: classical
+    format: text
+    url: https://yfamilys.com/rule/YouTube.list
+    path: ./rules/youtube.list
+    interval: 86400
+  ailist:
+    type: http
+    behavior: classical
+    format: text
+    url: https://yfamilys.com/rule/ai.list
+    path: ./rules/ai.list
+    interval: 86400
+  ASN-CN:
+    type: http
+    behavior: classical
+    format: text
+    url: https://yfamilys.com/rule/ASN-CN.list
+    path: ./rules/asn-cn.list
+    interval: 86400
+
+rules:
+  # 对应 kelee LAN_SPLITTER（bypass-tun/skip-proxy 网段）
+  - IP-CIDR,127.0.0.0/8,DIRECT,no-resolve
+  - IP-CIDR,10.0.0.0/8,DIRECT,no-resolve
+  - IP-CIDR,100.64.0.0/10,DIRECT,no-resolve
+  - IP-CIDR,169.254.0.0/16,DIRECT,no-resolve
+  - IP-CIDR,172.16.0.0/12,DIRECT,no-resolve
+  - IP-CIDR,192.168.0.0/16,DIRECT,no-resolve
+  - IP-CIDR,224.0.0.0/4,DIRECT,no-resolve
+  - IP-CIDR6,fe80::/10,DIRECT,no-resolve
+
+  # 原 [Rule]（按原顺序，首条命中生效）
+  - DOMAIN,local.wfun.fyi,DIRECT
+  - DOMAIN,api.wfun.fyi,DIRECT
+  - DOMAIN,assets.wfun.fyi,AI
+  - DOMAIN,wyblw.com,ajune-hysteria2-us
+  # ↓ 以下 5 条原为 URL-REGEX REJECT/REJECT-DROP，按域名近似（会扩大拦截范围，按需删除）
+  - DOMAIN,community.touzime.com,REJECT
+  - DOMAIN,t.10jqka.com.cn,REJECT
+  - DOMAIN,apm.hexin.cn,REJECT
+  - DOMAIN,release-assets.githubusercontent.com,REJECT
+  - DOMAIN,cbasspider.10jqka.com.cn,REJECT
+  - DOMAIN,eq.10jqka.com.cn,REJECT
+  - DOMAIN-KEYWORD,firstrade.com,AI
+  - DOMAIN,developerservices2.apple.com,AI
+  - DOMAIN,gsa.apple.com,AI
+  - DOMAIN-KEYWORD,hsbc.com.sg,DIRECT
+
+  # 原 [Remote Rule] enabled=true 部分
+  - RULE-SET,Reddit,AI
+  - RULE-SET,AntiAD,REJECT
+  - RULE-SET,Google,AI
+  - RULE-SET,Telegram,AI
+  - RULE-SET,TikTok,AI
+  - RULE-SET,Twitter,AI
+  - RULE-SET,YouTube,AI
+  - RULE-SET,ailist,AI
+  - RULE-SET,ASN-CN,DIRECT
+
+  # 对应 kelee REGION_SPLITTER（CN REGION, DIRECT）
+  - GEOSITE,CN,DIRECT
+  - GEOIP,CN,DIRECT
+
+  # 原 FINAL,兜底后备策略
+  - MATCH,兜底后备策略

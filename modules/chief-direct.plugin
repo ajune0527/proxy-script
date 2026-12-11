@@ -1,0 +1,21 @@
+#!name= 致富APP 域名直连
+#!desc= ChiefApp 主域名及第三方推送域名直连，不走代理。
+#!author= ajune
+#!system= iOS
+#!tag= 直连
+#!icon= https://raw.githubusercontent.com/ajune0527/proxy-script/main/chief.png
+#!homepage= https://github.com/ajune0527/proxy-script
+#!date= 2026-12-11
+
+[Rule]
+# 主域名来自 allBaseDomain 配置，DOMAIN-SUFFIX 覆盖 api2/quote/service/common-h5/ipo-h5/h5a/cdn/vod 等全部子域
+DOMAIN-SUFFIX,zft2000.com,DIRECT
+DOMAIN-SUFFIX,chiefgroup.com.hk,DIRECT
+DOMAIN-SUFFIX,cg1979.com,DIRECT
+DOMAIN-SUFFIX,chieftrader1979.com,DIRECT
+DOMAIN-SUFFIX,toptrader1979.com,DIRECT
+DOMAIN-SUFFIX,cm-chiefgroup.com,DIRECT
+DOMAIN-SUFFIX,zft2025.com,DIRECT
+# 抓包中实际请求的第三方域名
+DOMAIN,pushstat-hk.engagelab.com,DIRECT
+DOMAIN,gator.uba.ap-southeast-1.volces.com,DIRECT

@@ -1,0 +1,186 @@
+## Loon 自动配置 - 此配置文件自动选择网络时延最低的节点，全程无需人工干预，完全自动化。
+# Date: 2025-11-08 00:21:37
+# Author: https://t.me/iKeLee
+# 更多插件可前往 https://hub.kelee.one 安装
+
+[General]
+ip-mode = dual
+ipv6-vif = off
+dns-server = system,223.5.5.5,119.29.29.29
+sni-sniffing = true
+disable-stun = true
+dns-reject-mode = LoopbackIP
+domain-reject-mode = DNS
+udp-fallback-mode = REJECT
+wifi-access-http-port = 7222
+wifi-access-socks5-port = 7221
+allow-wifi-access = false
+interface-mode = auto
+test-timeout = 5
+disconnect-on-policy-change = false
+internet-test-url = http://connectivitycheck.platform.hicloud.com/generate_204
+proxy-test-url = http://www.gstatic.com/generate_204
+resource-parser = https://raw.githubusercontent.com/sub-store-org/Sub-Store/release/sub-store-parser.loon.min.js
+geoip-url = https://geodata.kelee.one/Country-Masaiki.mmdb
+ipasn-url = https://geodata.kelee.one/GeoLite2-ASN-P3TERX.mmdb
+skip-proxy = 192.168.0.0/16,10.0.0.0/8,172.16.0.0/12,localhost,*.local,e.crashlynatics.com
+bypass-tun = 10.0.0.0/8,100.64.0.0/10,127.0.0.0/8,169.254.0.0/16,172.16.0.0/12,192.0.0.0/24,192.0.2.0/24,192.88.99.0/24,192.168.0.0/16,198.51.100.0/24,203.0.113.0/24,224.0.0.0/4,255.255.255.255/32
+
+[Proxy]
+
+[Remote Proxy]
+
+[Remote Filter]
+香港节点 = NameRegex, FilterKey = "^(?=.*((?i)🇭🇰|香港|((HK|HKG|Hong)(\d+)?\b)))(?!.*((?i)回国|校园|游戏|🎮|(\b(GAME)\b))).*$"
+台湾节点 = NameRegex, FilterKey = "^(?=.*((?i)🇹🇼|台湾|((TW|TWN|Tai|Taiwan)(\d+)?\b)))(?!.*((?i)回国|校园|游戏|🎮|(\b(GAME)\b))).*$"
+日本节点 = NameRegex, FilterKey = "^(?=.*((?i)🇯🇵|日本|川日|东京|大阪|泉日|埼玉|((JP|JPN|Japan)(\d+)?\b)))(?!.*((?i)回国|校园|游戏|🎮|(\b(GAME)\b))).*$"
+韩国节点 = NameRegex, FilterKey = "^(?=.*((?i)🇰🇷|韩国|韓|首尔|((KR|KOR|Korea)(\d+)?\b)))(?!.*((?i)回国|校园|游戏|🎮|(\b(GAME)\b))).*$"
+新国节点 = NameRegex, FilterKey = "^(?=.*((?i)🇸🇬|新加坡|狮|((SG|SGP|Singapore)(\d+)?\b)))(?!.*((?i)回国|校园|游戏|🎮|(\b(GAME)\b))).*$"
+美国节点 = NameRegex, FilterKey = "^(?=.*((?i)🇺🇸|美国|波特兰|达拉斯|俄勒冈|凤凰城|费利蒙|硅谷|拉斯维加斯|洛杉矶|圣何塞|圣克拉拉|西雅图|芝加哥|((US|USA|United States)(\d+)?\b)))(?!.*((?i)回国|校园|游戏|🎮|(\b(GAME)\b))).*$"
+游戏节点 = NameRegex, FilterKey = "^(?=.*((?i)游戏|🎮|(\b(GAME)(\d+)?\b)))(?!.*((?i)回国|校园)).*$"
+全球节点 = NameRegex, FilterKey = "^(?=.*(.))(?!.*((?i)群|邀请|返利|循环|官网|客服|网站|网址|获取|订阅|流量|到期|机场|下次|版本|官址|备用|过期|已用|联系|邮箱|工单|贩卖|通知|倒卖|防止|国内|地址|频道|无法|说明|使用|提示|特别|访问|支持|教程|关注|更新|作者|加入|超时|收藏|福利|邀请|好友|失联|(\b(USE|USED|TOTAL|EXPIRE|EMAIL|Panel|Channel|Author|Traffic)(\d+)?\b|(\d{4}-\d{2}-\d{2}|\dG)))).*$"
+
+[Proxy Group]
+全球手动策略 = url-test,全球节点,interval = 600,img-url = https://raw.githubusercontent.com/Orz-3/mini/master/Color/Global.png
+AI = select,ajune-vless_reality_vision_us,ajune-hysteria2-us
+# 手动策略组
+香港手动策略 = select,香港节点,img-url = https://raw.githubusercontent.com/Orz-3/mini/master/Color/HK.png
+台湾手动策略 = select,台湾节点,img-url = https://raw.githubusercontent.com/Orz-3/mini/master/Color/TW.png
+日本手动策略 = select,日本节点,img-url = https://raw.githubusercontent.com/Orz-3/mini/master/Color/JP.png
+韩国手动策略 = select,韩国节点,img-url = https://raw.githubusercontent.com/Orz-3/mini/master/Color/KR.png
+新国手动策略 = select,新国节点,img-url = https://raw.githubusercontent.com/Orz-3/mini/master/Color/SG.png
+美国手动策略 = select,美国节点,img-url = https://raw.githubusercontent.com/Orz-3/mini/master/Color/US.png
+游戏手动策略 = select,游戏节点,img-url = https://raw.githubusercontent.com/Orz-3/mini/master/Color/GAME.png
+# --------------------------------
+# 时延优选策略组
+香港时延优选 = url-test,香港节点,interval = 60,tolerance = 50,img-url = https://raw.githubusercontent.com/Orz-3/mini/master/Color/HK.png
+台湾时延优选 = url-test,台湾节点,interval = 60,tolerance = 50,img-url = https://raw.githubusercontent.com/Orz-3/mini/master/Color/TW.png
+日本时延优选 = url-test,日本节点,interval = 60,tolerance = 50,img-url = https://raw.githubusercontent.com/Orz-3/mini/master/Color/JP.png
+韩国时延优选 = url-test,韩国节点,interval = 60,tolerance = 50,img-url = https://raw.githubusercontent.com/Orz-3/mini/master/Color/KR.png
+新国时延优选 = url-test,新国节点,interval = 60,tolerance = 50,img-url = https://raw.githubusercontent.com/Orz-3/mini/master/Color/SG.png
+美国时延优选 = url-test,美国节点,interval = 60,tolerance = 50,img-url = https://raw.githubusercontent.com/Orz-3/mini/master/Color/US.png
+# --------------------------------
+# 兜底策略后备
+兜底后备策略 = url-test,ajune-hysteria2-us,ajune-vless_reality_vision_us,DIRECT,interval = 600,img-url = https://github.com/shindgewongxj/WHATSINStash/raw/main/icon/fallback.png
+
+[Rule]
+DOMAIN,local.wfun.fyi,DIRECT
+DOMAIN,api.wfun.fyi,DIRECT
+DOMAIN,assets.wfun.fyi,AI
+DOMAIN,wyblw.com,ajune-hysteria2-us
+DOMAIN,assets.wfun.fyi,ajune-vless_reality_vision_us
+DOMAIN,tnc3-alisc1.zijieapi.com,REJECT
+DOMAIN-KEYWORD,firstrade.com,AI
+DOMAIN,developerservices2.apple.com,AI
+DOMAIN,gsa.apple.com,AI
+URL-REGEX,"^https:\/\/community\.touzime\.com\/follow_feed\/open\/api\/v1\/follow_feed(\?.*)?$",REJECT-DROP
+URL-REGEX,"^https:\/\/t\.10jqka\.com\.cn\/user_center\/open\/api\/user\/v1\/rec_user$",REJECT
+DOMAIN,apm.hexin.cn,REJECT
+
+URL-REGEX,"^https:\/\/release-assets\.githubusercontent\.com\/github-production-release-asset\/\d+\/[a-f0-9-]+$",REJECT
+URL-REGEX,"^https?:\/\/cbasspider\.10jqka\.com\.cn:8443\/spider\/api\/v1\/report\/track_info(?:\?.*)?$",REJECT-DROP
+URL-REGEX,"^https?:\/\/eq\.10jqka\.com\.cn\/deploy\/hotfix\/fix_pack\/v1\/get",REJECT-DROP
+DOMAIN-KEYWORD,hsbc.com.sg,DIRECT
+# 当配置文件中没有任何有效策略组时，Loon将使用内置的PROXY策略组
+# 当配置文件中存在有效的策略组时，内置的PROXY策略组将不再允许被调用，仅可使用用户配置的策略组
+# 配置文件已自带远程GEOIP, cn, DIRECT规则，请勿在此添加
+# 请勿修改远程CN REGION规则的排序
+FINAL,兜底后备策略
+
+[Remote Rule]
+https://yfamilys.com/rule/Reddit.list, policy=AI, tag=Reddit.list, enabled=true
+https://raw.githubusercontent.com/ajune0527/proxy-script/refs/heads/main/rules/apple-revoke-block.list, policy=REJECT, tag=apple-revoke-block.list, enabled=false
+https://raw.githubusercontent.com/ajune0527/proxy-script/refs/heads/main/rules/custom.list, policy=DIRECT, tag=custom, enabled=false
+https://yfamilys.com/rule/AntiAD.list, policy=REJECT, tag=AntiAD.list, enabled=true
+https://yfamilys.com/rule/ASN-CN.list, policy=DIRECT, tag=ASN-CN.list, enabled=true
+https://yfamilys.com/rule/Google.list, policy=AI, tag=Google.list, enabled=true
+https://yfamilys.com/rule/Telegram.list, policy=AI, tag=Telegram.list, enabled=true
+https://yfamilys.com/rule/TikTok.list, policy=AI, tag=TikTok.list, enabled=true
+https://yfamilys.com/rule/Twitter.list, policy=AI, tag=Twitter, enabled=true
+https://yfamilys.com/rule/YouTube.list, policy=AI, tag=YouTube, enabled=true
+https://yfamilys.com/rule/ai.list, policy=AI, tag=ai.list, enabled=true
+# 自定义分类规则（本地托管）
+https://raw.githubusercontent.com/ajune0527/proxy-script/refs/heads/main/rules/banking.list, policy=DIRECT, tag=banking, enabled=false
+https://raw.githubusercontent.com/ajune0527/proxy-script/refs/heads/main/rules/finance-direct.list, policy=DIRECT, tag=finance-direct, enabled=false
+https://raw.githubusercontent.com/ajune0527/proxy-script/refs/heads/main/rules/finance-block.list, policy=REJECT-DROP, tag=finance-block, enabled=false
+https://raw.githubusercontent.com/ajune0527/proxy-script/refs/heads/main/rules/finance-ads-regex.list, policy=REJECT, tag=finance-ads, enabled=false
+# 远程服务规则
+https://rule.kelee.one/Loon/Telegram.lsr, policy=ajune-vless_reality_vision_sg, tag=Telegram, enabled=false
+https://kelee.one/Tool/Loon/Lsr/TikTok.lsr, policy=美国时延优选, tag=TikTok, enabled=false
+https://kelee.one/Tool/Loon/Lsr/AI.lsr, policy=AI, tag=AI, enabled=false
+https://kelee.one/Tool/Loon/Lsr/SpeedtestInternational.lsr, policy=全球手动策略, tag=Speedtest, enabled=false
+https://kelee.one/Tool/Loon/Lsr/LAN_SPLITTER.lsr, policy=DIRECT, tag=LAN, enabled=true
+https://kelee.one/Tool/Loon/Lsr/REGION_SPLITTER.lsr, policy=DIRECT, tag=CN REGION, enabled=true
+
+[Host]
+
+[Rewrite]
+
+[Script]
+request if ${url} ~= /request if\/^https?:\/\/touguapi\.zx093\.com\/i / then script("https://raw.githubusercontent.com/ajune0527/proxy-script/main/js/yueniu.js") with tag="yueniu.js"
+response if ${url} ~= /respo \/^https:\/\/app\.bilibili\.com\/x\/v2\/account\/mine(\/ipad)?\?\/i / then script("b.js") with enable=false, tag="b.js", debug=true, requires_body=true
+response if ${url} ~= /^https?:\/\/billing\.nighteye\.app\/exc\/InstanceController/i then script("nighteye.js") with enable=false, tag="nighteye.js", timeout=60, requires_body=true, binary_body_mode=true
+request if ${url} ~= /^https:\/\/release-assets\.githubusercontent\.com\/github-production-release-asset\//i then script("remove_gzip.js") with tag="移除请求Gzip"
+
+response if ${url} ~= /^https:\/\/release-assets\.githubusercontent\.com\/github-production-release-asset\/.*/i then script("filter_news.js") with tag="过滤LiveContainer新闻", requires_body=true
+
+
+[Plugin]
+chief-direct.plugin, enabled=true
+chief-filter.plugin, enabled=true
+https://kelee.one/Tool/Loon/Lpx/Bilibili_remove_ads.lpx, enabled=true
+https://kelee.one/Tool/Loon/Lpx/Reddit_remove_ads.lpx, enabled=true
+https://kelee.one/Tool/Loon/Lpx/BlockAdvertisers.lpx, pin=true, enabled=true
+https://kelee.one/Tool/Loon/Lpx/Block_HTTPDNS.lpx, pin=true, enabled=true
+s.plugin, pin=true, enabled=true
+https://raw.githubusercontent.com/ajune0527/proxy-script/refs/heads/main/modules/yueniu.plugin, pin=true, enabled=true
+https://raw.githubusercontent.com/ajune0527/proxy-script/refs/heads/main/modules/nighteye.plugin, pin=true, enabled=true
+https://kelee.one/Tool/Loon/Lpx/Jin10Data_remove_ads.lpx, enabled=true
+https://yfamilys.com/plugin/documents.plugin, enabled=true
+https://raw.githubusercontent.com/ajune0527/proxy-script/refs/heads/main/modules/tonghuashun-grid-filter.plugin, enabled=true
+https://raw.githubusercontent.com/ajune0527/proxy-script/refs/heads/main/modules/tonghuashun-no-ads.plugin, enabled=true
+https://yfamilys.com/plugin/startingad.plugin, enabled=true
+# 自定义插件（本地托管）
+https://raw.githubusercontent.com/ajune0527/proxy-script/refs/heads/main/modules/custom-scripts.plugin, enabled=false
+# 外部插件
+https://yfamilys.com/plugin/fanqienovel.plugin, enabled=true
+http://script.hub/file/_start_/https://raw.githubusercontent.com/ajune0527/script/refs/heads/main/cytq.plugin/_end_/cytq.plugin?type=qx-rewrite&target=loon-plugin&del=true&jqEnabled=true, enabled=true
+https://yfamilys.com/plugin/aloha.plugin, enabled=true
+https://yfamilys.com/plugin/AdBlock.plugin, enabled=true
+https://yfamilys.com/plugin/SpotifyPremium.plugin, enabled=true
+https://yfamilys.com/plugin/adultraplus.plugin, enabled=true
+# kelee.one 工具插件
+https://kelee.one/Tool/Loon/Lpx/Auto_Join_TF.lpx, enabled=false
+https://kelee.one/Tool/Loon/Lpx/Snowball_remove_ads.lpx, enabled=true
+https://kelee.one/Tool/Loon/Lpx/RedPaper_remove_ads.lpx, enabled=true
+https://kelee.one/Tool/Loon/Lpx/WexinMiniPrograms_Remove_ads.lpx, enabled=true
+https://kelee.one/Tool/Loon/Lpx/Weixin_external_links_unlock.lpx, enabled=true
+https://kelee.one/Tool/Loon/Lpx/Weixin_Official_Accounts_remove_ads.lpx, enabled=true
+https://kelee.one/Tool/Loon/Lpx/Taobao_remove_ads.lpx, enabled=true
+https://kelee.one/Tool/Loon/Lpx/PinDuoDuo_remove_ads.lpx, enabled=true
+https://kelee.one/Tool/Loon/Lpx/MangoTV_remove_ads.lpx, enabled=true
+https://kelee.one/Tool/Loon/Lpx/QuarkBrowser_remove_ads.lpx, enabled=true
+https://kelee.one/Tool/Loon/Lpx/Remove_ads_by_keli.lpx, enabled=true
+https://kelee.one/Tool/Loon/Lpx/JD_remove_ads.lpx, enabled=true
+https://kelee.one/Tool/Loon/Lpx/JD_Price.lpx, enabled=true
+https://kelee.one/Tool/Loon/Lpx/Amap_remove_ads.lpx, enabled=true
+https://kelee.one/Tool/Loon/Lpx/DragonRead_remove_ads.lpx, enabled=true
+https://kelee.one/Tool/Loon/Lpx/ColorfulClouds_remove_ads.lpx, enabled=true
+https://kelee.one/Tool/Loon/Lpx/AppleWeatherEnhancer.lpx, enabled=true
+https://kelee.one/Tool/Loon/Lpx/Spotify_lyrics_translation.lpx, enabled=true
+https://kelee.one/Tool/Loon/Lpx/Spotify_remove_ads.lpx, enabled=true
+https://kelee.one/Tool/Loon/Lpx/12306_remove_ads.lpx, enabled=true
+https://kelee.one/Tool/Loon/Lpx/QuickSearch.lpx, enabled=false
+https://kelee.one/Tool/Loon/Lpx/Prevent_DNS_Leaks.lpx, policy=兜底后备策略, enabled=true
+https://kelee.one/Tool/Loon/Lpx/Node_detection_tool.lpx, enabled=true
+https://kelee.one/Tool/Loon/Lpx/TestFlightRegionUnlock.lpx, policy=DIRECT, enabled=true
+https://kelee.one/Tool/Loon/Lpx/BoxJs.lpx, policy=兜底后备策略, enabled=true
+https://kelee.one/Tool/Loon/Lpx/Sub-Store.lpx, policy=兜底后备策略, enabled=true
+https://kelee.one/Tool/Loon/Lpx/Script-Hub.lpx, policy=兜底后备策略, enabled=true
+
+
+[Mitm]
+hostname = local.wfun.fyi,billing.nighteye.app,release-assets.githubusercontent.com,api2.immersivetranslate.com
+ca-p12 = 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
+ca-passphrase = 86504B70
+skip-server-cert-verify = false
